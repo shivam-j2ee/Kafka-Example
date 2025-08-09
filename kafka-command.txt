@@ -1,0 +1,24 @@
+kafka:-
+installaton video
+https://www.youtube.com/watch?v=LqT396DOUEE
+
+Example
+https://www.youtube.com/watch?v=YbSC1OsLp20&t=4064s
+
+#start zookeeper 
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+
+#start kafka broker server
+.\bin\windows\kafka-server-start.bat .\config\server.properties
+
+#create a topic to store the event
+.\bin\windows\kafka-topics.bat --create --topic topic-exp --bootstrap-server localhost:9092
+
+#create producer in kafka
+.\bin\windows\kafka-console-producer.bat --topic topic-exp --bootstrap-server localhost:9092
+
+#create kafka consumer and read the event from beginning
+.\bin\windows\kafka-console-consumer.bat --topic topic-exp --from-beginning --bootstrap-server localhost:9092
+
+#to check kafka is running or not also to check topic list in kafka
+\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
